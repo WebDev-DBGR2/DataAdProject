@@ -18,7 +18,7 @@ if (!defined('ALLOWED_ID_TYPES')) {
     define('ALLOWED_ID_TYPES', ['image/jpeg', 'image/png', 'image/webp']);
 }
 if (!defined('UPLOAD_DIR')) {
-    define('UPLOAD_DIR', _DIR_ . '/uploads/ids/');
+    define('UPLOAD_DIR', __DIR__ . '/uploads/ids/');
 }
 
 // Database connection constants
