@@ -6,7 +6,6 @@ require_admin_page();
 
 $roles = $pdo->query('SELECT id, role FROM roles ORDER BY id')->fetchAll();
 
-// Trigger log: shows the rows written by the before/after triggers on `roles`
 $logs = $pdo->query(
     'SELECT audit_id, role_id, role, action, updated_at
      FROM logging_roles
@@ -23,7 +22,7 @@ include __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="eyebrow-gold mb-2">Admin only</div>
     <h1>Roles</h1>
-    <p class="lead" style="max-width:70ch;">Add or rename roles. Every add and update is recorded in the role log below by the database triggers.</p>
+    <p class="lead" style="max-width:70ch;">Add, rename or delete roles. Every add, update and delete is recorded in the role log below by the database triggers.</p>
   </div>
 </header>
 
@@ -48,6 +47,8 @@ include __DIR__ . '/includes/header.php';
                 <td class="text-nowrap">
                   <button type="button" class="btn btn-outline-green btn-sm edit-role-btn"
                           data-id="<?= (int)$r['id'] ?>" data-role="<?= h($r['role']) ?>">Update</button>
+                  <button type="button" class="btn btn-outline-danger btn-sm delete-role-btn"
+                          data-id="<?= (int)$r['id'] ?>" data-role="<?= h($r['role']) ?>">Delete</button>
                 </td>
               </tr>
             <?php endforeach; ?>
@@ -106,6 +107,27 @@ include __DIR__ . '/includes/header.php';
   </div>
 </div>
 
+<!-- Delete role -->
+<div class="modal fade" id="deleteRoleModal" tabindex="-1" aria-labelledby="deleteRoleTitle" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="deleteRoleTitle">Delete role</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-msg" id="deleteRoleMsg" role="alert"></div>
+        <p class="mb-0">Delete the role <strong id="deleteRoleName"></strong>? This cannot be undone.</p>
+        <input type="hidden" id="deleteRoleId">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-green" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteRole">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <?php
 $extraScripts = <<<'JS'
 <script>
@@ -128,6 +150,26 @@ $(function () {
     $('#roleModalTitle').text('Update role'); $('#roleSubmit').text('Save changes');
     $('#roleMsg').removeClass('error success show').empty();
     roleModal.show();
+  });
+
+  var deleteModal = new bootstrap.Modal(document.getElementById('deleteRoleModal'));
+
+  $(document).on('click', '.delete-role-btn', function () {
+    $('#deleteRoleId').val($(this).data('id'));
+    $('#deleteRoleName').text($(this).data('role'));
+    $('#deleteRoleMsg').removeClass('error success show').empty();
+    deleteModal.show();
+  });
+
+  $('#confirmDeleteRole').on('click', function () {
+    $.ajax({ url: 'role_save.php', type: 'POST', data: { action: 'delete', id: $('#deleteRoleId').val() }, dataType: 'json' })
+      .done(function (res) {
+        showMsg($('#deleteRoleMsg'), res.status === 'success' ? 'success' : 'error', res.message);
+        if (res.status === 'success') { setTimeout(function () { location.reload(); }, 700); }
+      })
+      .fail(function (xhr) {
+        showMsg($('#deleteRoleMsg'), 'error', (xhr.responseJSON && xhr.responseJSON.message) || 'Server error. Please try again.');
+      });
   });
 
   $('#roleForm').on('submit', function (e) {
