@@ -1,0 +1,354 @@
+/* ==========================================================================
+   Clarkson — theme (St Peter's-inspired: bottle green, foil gold, parchment)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --green:       #0b8c4a;
+  --green-deep:  #065C30;
+  --green-mid:   #0a964f;
+  --gold:        #C6A245;
+  --gold-deep:   #A9863A;
+  --gold-light:  #E4CE8F;
+  --cream:       #F3ECD8;
+  --paper:       #FBF8EF;
+  --ink:         #211D14;
+  --ink-soft:    #5B5641;
+  --line:        #DED2A6;
+  --error:       #8C3B2E;
+  --success:     #2E6B46;
+
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --bs-primary: var(--green);
+  --bs-primary-rgb: 31, 59, 44;
+  --bs-body-bg: var(--cream);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--sans);
+  --bs-link-color: var(--green);
+  --bs-link-hover-color: var(--gold-deep);
+  --bs-border-color: var(--line);
+}
+
+body{ background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+
+h1, h2, h3, .lead-serif{ font-family: var(--serif); font-weight: 600; color: var(--ink); line-height: 1.15; }
+h1{ font-size: clamp(2.1rem, 4.6vw, 3.3rem); }
+h2{ font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+p{ color: var(--ink-soft); }
+a{ text-decoration: none; }
+
+.eyebrow-gold{
+   color: var(--gold-deep); 
+   font-family: var(--serif); 
+   font-style: italic; 
+   font-size: 1.3rem; }
+
+.crest{
+  width: 36px; height: 40px; display:inline-flex; align-items:center; justify-content:center;
+  background: var(--gold); color: var(--green-deep); font-family: var(--serif); font-weight:700;
+  clip-path: polygon(50% 0%, 100% 18%, 100% 72%, 50% 100%, 0% 72%, 0% 18%);
+}
+
+/* Navbar */
+.navbar-clarkson{ background: var(--green); border-bottom: 3px solid var(--gold); padding: 14px 0; }
+.navbar-clarkson .navbar-brand{ display:flex; align-items:center; gap:10px; font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--cream); }
+.navbar-clarkson .nav-link{ color: var(--cream); opacity: 0.85; font-weight: 500; margin: 0 6px; border-bottom: 2px solid transparent; }
+.navbar-clarkson .nav-link:hover, .navbar-clarkson .nav-link.active{ opacity: 1; color: var(--gold-light); border-bottom-color: var(--gold); }
+.navbar-clarkson .navbar-toggler{ border-color: var(--gold); }
+.navbar-clarkson .navbar-toggler-icon{ filter: invert(78%) sepia(31%) saturate(500%) hue-rotate(1deg); }
+.nav-auth-area{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.nav-auth-area .greet{ color: var(--gold-light); font-size: 0.9rem; }
+
+.nav-icon-btn{
+  position: relative;
+  background: none; border: 1.5px solid rgba(243,236,216,0.4); color: var(--cream);
+  border-radius: 999px; width: 38px; height: 38px; display:inline-flex; align-items:center; justify-content:center;
+  margin-left: 10px;
+}
+.nav-icon-btn:hover{ border-color: var(--gold); color: var(--gold-light); }
+.cart-badge{
+  position:absolute; top:-6px; right:-6px; background: var(--gold); color: var(--green-deep);
+  font-size: 0.65rem; font-weight:700; min-width:18px; height:18px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* Buttons */
+.btn-gold{ background: var(--gold); border-color: var(--gold); color: var(--green-deep); font-weight: 600; }
+.btn-gold:hover{ background: var(--gold-deep); border-color: var(--gold-deep); color: var(--green-deep); }
+.btn-outline-cream{ border-color: var(--cream); color: var(--cream); font-weight: 500; }
+.btn-outline-cream:hover{ background: var(--cream); color: var(--green-deep); }
+.btn-link-gold{ color: var(--green); font-weight: 600; padding: 0; border: none; background: none; }
+.btn-link-gold:hover{ color: var(--gold-deep); }
+.btn-outline-green{ border: 1.5px solid var(--green); color: var(--green); font-weight: 600; background: transparent; }
+.btn-outline-green:hover{ background: var(--green); color: var(--cream); }
+
+/* Hero */
+.page-hero{
+   background: var(--green); 
+   color: var(--cream); 
+   padding: 64px 0 60px; 
+   border-bottom: 4px solid var(--gold); }
+.page-hero h1{ color: var(--cream); }
+.page-hero p{ color: rgba(243,236,216,0.85); }
+.page-hero .eyebrow-gold{ color: var(--gold-light); }
+
+/* Label / plaque card */
+.label-card{ background: var(--paper); border: 1px solid var(--gold); outline: 1px solid rgba(198,162,69,0.35); outline-offset: 4px; border-radius: 2px; padding: 22px 24px; }
+.label-card .card-name{ font-family: var(--serif); font-weight: 700; color: var(--green-deep); font-size: 1.1rem; margin-bottom: 2px; }
+.label-card .card-tagline{ font-size: 0.82rem; color: var(--gold-deep); font-weight: 600; margin-bottom: 10px; }
+.label-card .card-bio{ font-size: 0.9rem; color: var(--ink-soft); }
+
+.section{ padding: 56px 0; }
+
+  /* Forms */
+.form-control, .form-select{ background: var(--paper); border: 1.5px solid var(--line); color: var(--ink); }
+.form-control:focus, .form-select:focus{ border-color: var(--green); box-shadow: 0 0 0 0.2rem rgba(31,59,44,0.15); background:#fff; }
+.form-label{ font-weight: 600; font-size: 0.85rem; color: var(--ink); }
+.form-text{ color: var(--ink-soft); }
+
+.auth-card{ background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 2px; padding: 34px 32px; }
+
+.form-msg{ display:none; padding: 12px 14px; border-radius: 2px; font-size: 0.88rem; margin-bottom: 18px; }
+.form-msg.show{ display:block; }
+.form-msg.error, #message.error{ background: #F5E4DF; color: var(--error); border: 1px solid #E3B7A9; display:block; padding:10px 12px; border-radius:2px; }
+.form-msg.success, #message.success{ background: #E3EFE7; color: var(--success); border: 1px solid #B6D6C2; display:block; padding:10px 12px; border-radius:2px; }
+
+.password-match{ display:none; color: var(--success); font-size: 0.8rem; }
+.password-mismatch{ display:none; color: var(--error); font-size: 0.8rem; }
+
+/* Footer */
+.site-footer{ background: var(--green); color: var(--cream); padding: 26px 0; border-top: 3px solid var(--gold); }
+.site-footer a{ color: rgba(243,236,216,0.75); }
+.site-footer a:hover{ color: var(--gold-light); }
+
+/* ==========================================================================
+   Senior-friendly sizing — applied via <body class="senior-friendly">.
+   Used on profile.php so older planholders can read and tap comfortably.
+   ========================================================================== */
+.senior-friendly{ font-size: 1.15rem; line-height: 1.7; }
+.senior-friendly h1{ font-size: clamp(2.4rem, 5vw, 3.4rem); }
+.senior-friendly h2{ font-size: 1.55rem; }
+.senior-friendly h6{ font-size: 1.05rem; }
+.senior-friendly p{ font-size: 1.1rem; }
+.senior-friendly .lead{ font-size: 1.2rem; }
+.senior-friendly .form-label{ font-size: 1.05rem; }
+.senior-friendly .form-control, .senior-friendly .form-select{ font-size: 1.1rem; padding: 14px 16px; }
+.senior-friendly .form-text{ font-size: 0.95rem; }
+.senior-friendly .btn{ font-size: 1.1rem; padding: 14px 26px; }
+.senior-friendly .btn-sm{ font-size: 0.95rem; padding: 10px 16px; }
+.senior-friendly .label-card{ padding: 30px 32px; }
+.senior-friendly .label-card .card-name{ font-size: 1.4rem; }
+.senior-friendly .label-card .card-tagline{ font-size: 0.95rem; }
+.senior-friendly .label-card .card-bio{ font-size: 1.05rem; }
+.senior-friendly .auth-card{ padding: 40px 38px; }
+.senior-friendly img.rounded{ min-height: 90px; }
+
+
+/* ==========================================================================
+   SITE-WIDE SIZING (v2)
+   Every page now uses <body class="senior-friendly"> (set in includes/header.php),
+   so Home, Services, About, Contact, Login, Register and Profile all match.
+   ========================================================================== */
+.senior-friendly .navbar-clarkson .nav-link{ font-size: 1.08rem; padding: .6rem .5rem; }
+.senior-friendly .navbar-clarkson .navbar-brand{ font-size: 1.5rem; }
+.senior-friendly .nav-auth-area .greet{ font-size: 1.05rem; }
+.senior-friendly .btn-sm{ font-size: 1rem; padding: 10px 18px; }
+.senior-friendly .btn-lg{ font-size: 1.2rem; padding: 16px 30px; }
+.senior-friendly .nav-icon-btn{ width: 48px; height: 48px; font-size: 1.2rem; }
+.senior-friendly .cart-badge{ font-size: .8rem; min-width: 22px; height: 22px; top: -8px; right: -8px; }
+.senior-friendly small, .senior-friendly .small{ font-size: 1rem; }
+.senior-friendly .text-muted, .senior-friendly .text-secondary{ color: var(--ink-soft) !important; }
+.senior-friendly .site-footer{ font-size: 1.05rem; padding: 34px 0; }
+.senior-friendly .site-footer a{ color: rgba(243,236,216,.9); }
+.senior-friendly .section{ padding: 64px 0; }
+.senior-friendly .eyebrow-gold{ font-size: 1.35rem; }
+.senior-friendly h2{ font-size: clamp(1.6rem, 3vw, 2rem); }
+.senior-friendly .form-check-input{ width: 1.5em; height: 1.5em; margin-top: .15em; }
+.senior-friendly .form-check-label{ padding-left: .35rem; }
+a:focus-visible, button:focus-visible, .form-control:focus-visible, .form-select:focus-visible{
+  outline: 3px solid var(--gold-deep); outline-offset: 2px;
+}
+
+/* ---------- Home page offer cards ---------- */
+.offer-card{ background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 2px; padding: 28px 26px; height: 100%; }
+.offer-icon{ width: 60px; height: 60px; border-radius: 50%; background: var(--green); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 14px; }
+
+/* ---------- Services: filter + search ---------- */
+.filter-chip{
+  background: var(--paper); border: 1.5px solid var(--line); color: var(--ink);
+  font-weight: 600; padding: 10px 22px; min-height: 48px; border-radius: 999px; margin: 0 8px 8px 0;
+}
+.filter-chip:hover{ border-color: var(--green); }
+.filter-chip.active{ background: var(--green); border-color: var(--green); color: var(--cream); }
+.search-box{ background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; min-width: 280px; }
+.search-box .form-control{ border: 0; background: transparent; box-shadow: none; }
+
+/* ---------- Plan / service cards ---------- */
+.product-card{ background: var(--paper); border: 1px solid var(--line); border-radius: 2px; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.product-top{ background: #fff; border-bottom: 1px solid var(--line); height: 210px; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.product-top img{ max-width: 100%; max-height: 100%; object-fit: contain; }
+.product-top .placeholder-icon{ width: 92px; height: 92px; border-radius: 50%; background: var(--green); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 2.4rem; }
+.product-card .card-body{ padding: 22px 22px 24px; display: flex; flex-direction: column; flex-grow: 1; }
+.product-card h3{ font-size: 1.45rem; margin-bottom: 6px; }
+.cat-tag{ display: inline-block; align-self: flex-start; background: var(--green); color: var(--cream); font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; }
+.cat-tag.wood{ background: var(--gold-deep); }
+.cat-tag.service{ background: var(--ink-soft); }
+.price-amount{ font-family: var(--serif); font-size: 1.9rem; font-weight: 700; color: var(--green-deep); }
+.price-unit{ font-size: 1.05rem; color: var(--ink-soft); }
+.price-term{ display: block; font-size: 1rem; color: var(--ink-soft); }
+
+/* ---------- Cart panel ---------- */
+.offcanvas-end{ width: min(460px, 100vw); background: var(--cream); }
+.senior-friendly .offcanvas-body{ font-size: 1.1rem; }
+.cart-line{ border-bottom: 1px solid var(--line); padding: 16px 0; }
+.cart-line-name{ font-family: var(--serif); font-weight: 700; font-size: 1.25rem; }
+.cart-line-meta{ color: var(--ink-soft); font-size: 1rem; }
+.cart-line-total{ font-weight: 700; white-space: nowrap; font-size: 1.15rem; }
+.cart-note{ color: var(--ink-soft); font-size: 1rem; }
+.qty-stepper{ display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); }
+.qty-btn{ width: 48px; height: 48px; border: 0; background: transparent; font-size: 1.5rem; font-weight: 700; color: var(--green); border-radius: 999px; }
+.qty-btn:hover{ background: var(--cream); }
+.qty-num{ min-width: 34px; text-align: center; font-weight: 700; font-size: 1.2rem; }
+#cartOffcanvas .form-msg{ font-size: 1rem; }
+
+/* ---------- Register: beneficiary blocks ---------- */
+.beneficiary-row{ background: #fff; border: 1.5px solid var(--line); border-radius: 2px; padding: 22px; margin-bottom: 20px; }
+.beneficiary-row h3{ font-size: 1.25rem; }
+.address-fields{ border-top: 1px dashed var(--line); margin-top: 18px; padding-top: 18px; }
+.age-readonly{ background: var(--cream) !important; font-weight: 600; }
+
+/* ---------- Profile: plan applications ---------- */
+.status-pill{ display: inline-block; font-size: .95rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; background: #F3E7C4; color: #7A5A12; }
+.status-pill.approved{ background: #E3EFE7; color: var(--success); }
+.status-pill.cancelled{ background: #F5E4DF; color: var(--error); }
+
+/* ==========================================================================
+   STAFF DASHBOARD (Admin / SA2)
+   ========================================================================== */
+.role-badge{ display: inline-block; background: var(--gold); color: var(--green-deep); font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
+.role-badge.dark{ background: var(--green); color: var(--cream); margin-left: 0; }
+
+.data-table{ font-size: 1.05rem; --bs-table-bg: transparent; }
+.data-table thead th{ background: var(--green); color: var(--cream); font-weight: 600; white-space: nowrap; padding: 14px 16px; border: 0; }
+.data-table td{ padding: 14px 16px; }
+.data-table.table-hover tbody tr:hover > *{ background: rgba(198,162,69,.14); }
+.senior-friendly .table{ font-size: 1.05rem; }
+
+.detail-heading{ letter-spacing: .05em; color: var(--gold-deep); margin-top: 8px; }
+.detail-list{ display: grid; grid-template-columns: 9.5rem 1fr; gap: 6px 16px; margin-bottom: 1.5rem; }
+.detail-list dt{ font-weight: 600; color: var(--ink-soft); }
+.detail-list dd{ margin: 0; }
+@media (max-width: 575px){ .detail-list{ grid-template-columns: 1fr; gap: 0; } .detail-list dd{ margin-bottom: 10px; } }
+
+.stat-tile{ display: block; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 2px; padding: 14px 12px; text-align: center; color: var(--ink); font-size: .95rem; line-height: 1.25; height: 100%; }
+a.stat-tile:hover{ border-top-color: var(--green); color: var(--ink); }
+.stat-num{ display: block; font-family: var(--serif); font-size: 2rem; font-weight: 700; color: var(--green-deep); }
+
+.is-hidden-plan{ opacity: .72; border-style: dashed; }
+.product-card .card-body .cat-tag + .cat-tag{ margin-left: 6px; }
+
+/* Bigger, easier-to-read pop-up windows for seniors */
+.senior-friendly .modal-content{ background: var(--paper); border-radius: 2px; border: 1px solid var(--line); border-top: 4px solid var(--gold); font-size: 1.1rem; }
+.senior-friendly .modal-footer{ gap: 10px; }
+.btn-outline-danger{ border-width: 1.5px; font-weight: 600; }
+.btn-danger{ font-weight: 600; }
+
+/* ==========================================================================
+   POP-UP FIX: Save / Cancel buttons stay visible.
+   The forms sit between .modal-content and .modal-body, which stopped Bootstrap
+   from scrolling only the middle part, so the buttons were pushed out of view.
+   Making the <form> a flex column restores it: the middle scrolls, the
+   header and footer (with the Save button) stay put.
+   ========================================================================== */
+.modal-dialog-scrollable .modal-content > form{
+  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; max-height: 100%; overflow: hidden;
+}
+.modal-dialog-scrollable .modal-content > form .modal-body{ overflow-y: auto; }
+.modal-header, .modal-footer{ flex-shrink: 0; }
+.modal-footer{ background: var(--paper); }
+.modal-footer .btn{ min-width: 140px; }
+
+/* Warning shown when jQuery / Bootstrap could not be downloaded */
+.lib-warning{ background: #8C3B2E; color: #fff; padding: 14px 20px; text-align: center; font-size: 1.1rem; font-weight: 600; }
+
+/* ---------- Beneficiary cards on the planholder profile ---------- */
+.ben-card{ background: var(--paper); border: 1px solid var(--gold); outline: 1px solid rgba(198,162,69,.35); outline-offset: 4px; border-radius: 2px; padding: 24px; height: 100%; display: flex; flex-direction: column; }
+.ben-card .card-name{ font-family: var(--serif); font-weight: 700; font-size: 1.3rem; color: var(--green-deep); }
+.ben-card .card-tagline{ color: var(--gold-deep); font-weight: 600; margin-bottom: 10px; }
+.ben-card .ben-actions{ margin-top: auto; padding-top: 16px; display: flex; gap: 10px; }
+.ben-card .ben-actions .btn{ flex: 1; }
+.ben-empty{ border: 1.5px dashed var(--line); border-radius: 2px; padding: 28px; text-align: center; }
+
+/* ==========================================================================
+   HOME PAGE (St. Peter Life Plan content). Colors: St. Peter green + gold only.
+   ========================================================================== */
+.section-alt{ background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-green{ background: var(--green-deep); color: var(--cream); }
+.section-green h2, .section-green h3{ color: var(--cream); }
+.section-green p{ color: rgba(243,236,216,.88); }
+
+.logo-card{ background: #fff; border: 1px solid var(--gold); outline: 1px solid rgba(198,162,69,.35); outline-offset: 5px; padding: 26px 28px; text-align: center; }
+.logo-card img{ max-width: 100%; height: auto; }
+.logo-card .logo-note{ margin: 12px 0 0; font-size: 1rem; color: var(--ink-soft); }
+
+.page-links{ background: var(--green-deep); padding: 14px 0; border-bottom: 3px solid var(--gold); }
+.page-links .container{ display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.page-links a{ color: var(--cream); border: 1.5px solid rgba(243,236,216,.45); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: 1.02rem; }
+.page-links a:hover{ background: var(--gold); border-color: var(--gold); color: var(--green-deep); }
+
+.fact-list{ list-style: none; padding: 0; margin: 0; }
+.fact-list li{ display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fact-list li:last-child{ border-bottom: 0; }
+.fact-list i{ color: var(--green); font-size: 1.4rem; line-height: 1.4; }
+
+.reason-card{ background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--gold); padding: 26px 24px; height: 100%; }
+.reason-num{ width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: var(--gold-light); font-family: var(--serif); font-weight: 700; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+
+.vs-card{ border: 1px solid var(--line); background: #fff; height: 100%; }
+.vs-head{ padding: 16px 22px; font-family: var(--serif); font-weight: 700; font-size: 1.35rem; color: var(--cream); background: var(--green); }
+.vs-card.without .vs-head{ background: var(--ink-soft); }
+.vs-card ul{ list-style: none; margin: 0; padding: 10px 22px 16px; }
+.vs-card li{ display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.vs-card li:last-child{ border-bottom: 0; }
+.vs-card .bi-check-circle-fill{ color: var(--green); font-size: 1.3rem; line-height: 1.4; }
+.vs-card .bi-x-circle-fill{ color: #8b8b82; font-size: 1.3rem; line-height: 1.4; }
+
+.compare-table{ font-size: 1.08rem; --bs-table-bg: transparent; }
+.compare-table thead th{ background: var(--green); color: var(--cream); font-weight: 600; padding: 14px 16px; border: 0; vertical-align: middle; }
+.compare-table td{ padding: 14px 16px; vertical-align: middle; }
+.compare-table .save{ color: var(--green-deep); font-weight: 700; }
+.compare-table .na{ color: var(--ink-soft); }
+
+.include-card{ background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green); padding: 22px 20px; text-align: center; height: 100%; }
+.include-card .bi{ font-size: 2rem; color: var(--green); display: block; margin-bottom: 8px; }
+.include-card .t{ font-weight: 700; }
+
+.timeline{ margin-bottom: 18px; }
+.timeline-label{ font-weight: 700; margin-bottom: 6px; }
+.timeline-bar{ display: flex; border-radius: 4px; overflow: hidden; font-size: 1rem; font-weight: 600; }
+.timeline-bar span{ padding: 12px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-pay{ background: var(--green); color: var(--cream); }
+.tl-good{ background: var(--gold-light); color: var(--green-deep); }
+
+.step-list{ list-style: none; counter-reset: step; padding: 0; margin: 0; }
+.step-list li{ counter-increment: step; display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.step-list li:last-child{ border-bottom: 0; }
+.step-list li::before{ content: counter(step); flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; background: var(--green); color: var(--cream); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+.chip-list{ display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.chip-list li{ background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+
+.agent-card{ background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); padding: 26px 24px; height: 100%; }
+.agent-card h3{ margin-bottom: 14px; }
+.agent-card ul{ margin: 0; padding-left: 1.2rem; }
+.agent-card li{ margin-bottom: 8px; }
+.matrix-table{ font-size: 1.05rem; --bs-table-bg: transparent; }
+.matrix-table thead th{ background: var(--green); color: var(--cream); font-weight: 600; padding: 12px 14px; border: 0; }
+.matrix-table td{ padding: 12px 14px; }
+
+.contact-card{ background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green); padding: 26px 24px; height: 100%; }
+.contact-card .bi{ color: var(--green); margin-right: 8px; }
+.external-note{ font-size: 1rem; color: var(--ink-soft); }

@@ -1,0 +1,19 @@
+# Secrets — never commit these
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Composer dependencies (installed on deploy instead of committed)
+/vendor/
+
+# Local Vercel settings / pulled env
+.vercel
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
