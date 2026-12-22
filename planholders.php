@@ -15,6 +15,23 @@ $rows = $pdo->query('
     ORDER BY p.last_name, p.first_name
 ')->fetchAll();
 
+// created_procedure — planholders registered within the last 20 years
+$stmt = $pdo->query('CALL created_procedure()');
+$recentPlanholders = $stmt->fetchAll();
+$stmt->closeCursor();
+
+// amount_procedure — filter carts by a specific monthly_amount
+$distinctAmounts = $pdo->query('SELECT DISTINCT monthly_amount FROM carts ORDER BY monthly_amount')->fetchAll(PDO::FETCH_COLUMN);
+
+$filterAmount = isset($_GET['amount']) && is_numeric($_GET['amount']) ? (float)$_GET['amount'] : null;
+$cartRows = [];
+if ($filterAmount !== null) {
+    $stmt = $pdo->prepare('CALL amount_procedure(?)');
+    $stmt->execute([$filterAmount]);
+    $cartRows = $stmt->fetchAll();
+    $stmt->closeCursor();
+}
+
 $cities = [];
 foreach ($rows as $r) {
     $cities[$r['city_name']] = true;
@@ -90,6 +107,87 @@ include __DIR__ . '/includes/header.php';
       </div>
       <div id="phEmpty" class="p-4 text-center d-none"></div>
     </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     created_procedure — Planholders registered within the last 20 years
+     ===================================================================== -->
+<section class="section pt-0">
+  <div class="container">
+    <h2 class="h4 mb-3">Registered within the last 20 years <span class="fw-normal text-muted">(<?= count($recentPlanholders) ?>)</span></h2>
+    <div class="auth-card p-0">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0 data-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Mobile</th><th>Registered</th></tr></thead>
+          <tbody>
+            <?php if (!$recentPlanholders): ?>
+              <tr><td colspan="4" class="text-center">No results.</td></tr>
+            <?php endif; ?>
+            <?php foreach ($recentPlanholders as $rp): ?>
+              <tr>
+                <td><?= h(trim($rp['last_name'] . ', ' . $rp['first_name'] . ' ' . $rp['middle_name'])) ?></td>
+                <td><?= h($rp['email']) ?></td>
+                <td><?= h($rp['mobile_number']) ?></td>
+                <td><?= h(date('M j, Y', strtotime($rp['created_at']))) ?></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     amount_procedure — Cart summary
+     ===================================================================== -->
+<section class="section pt-0">
+  <div class="container">
+    <h2 class="h4 mb-3">Cart summary</h2>
+
+    <form method="get" class="d-flex align-items-end gap-3 mb-3 flex-wrap">
+      <div>
+        <label for="amountFilter" class="form-label">Filter carts by monthly amount</label>
+        <select name="amount" id="amountFilter" class="form-select" style="min-width:200px;">
+          <option value="">— pick an amount —</option>
+          <?php foreach ($distinctAmounts as $da): ?>
+            <option value="<?= h($da) ?>" <?= (string)$filterAmount === (string)$da ? 'selected' : '' ?>><?= peso((float)$da) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold">Search</button>
+      <?php if ($filterAmount !== null): ?>
+        <a href="planholders.php" class="btn btn-outline-green">Clear</a>
+      <?php endif; ?>
+    </form>
+
+    <?php if ($filterAmount !== null): ?>
+      <div class="auth-card p-0">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0 data-table">
+            <thead><tr><th>Cart ID</th><th>Planholder ID</th><th>Plan ID</th><th>Term</th><th>Qty</th><th>Monthly Amount</th><th>Status</th><th>Created</th></tr></thead>
+            <tbody>
+              <?php if (!$cartRows): ?>
+                <tr><td colspan="8" class="text-center">No carts found for <?= peso($filterAmount) ?>.</td></tr>
+              <?php endif; ?>
+              <?php foreach ($cartRows as $cr): ?>
+                <tr>
+                  <td><?= (int)$cr['id'] ?></td>
+                  <td><?= (int)$cr['planholder_id'] ?></td>
+                  <td><?= (int)$cr['plan_id'] ?></td>
+                  <td><?= (int)$cr['term_years'] ?> yrs</td>
+                  <td><?= (int)$cr['quantity'] ?></td>
+                  <td><?= peso((float)$cr['monthly_amount']) ?></td>
+                  <td><span class="status-pill <?= $cr['status'] === 'Approved' ? 'approved' : ($cr['status'] === 'Cancelled' ? 'cancelled' : 'pending') ?>"><?= h($cr['status']) ?></span></td>
+                  <td><?= h(date('M j, Y', strtotime($cr['created_at']))) ?></td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <?php endif; ?>
   </div>
 </section>
 
