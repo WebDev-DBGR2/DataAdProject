@@ -113,23 +113,16 @@ END $$
 
 CREATE PROCEDURE amount_procedure(IN p_amount DECIMAL(10,2))
 BEGIN
-SELECT * FROM contracts
-WHERE amount = p_amount
+SELECT * FROM carts
+WHERE monthly_amount = p_amount
 ORDER BY id;
 END $$
 
 CREATE PROCEDURE created_procedure()
 BEGIN
-SELECT * FROM contracts
-WHERE TIMESTAMPDIFF(YEAR, updated_at, CURDATE()) <= 20
+SELECT * FROM planholders
+WHERE TIMESTAMPDIFF(YEAR, created_at, CURDATE()) <= 20
 ORDER BY id DESC;
-END $$
-
-CREATE PROCEDURE total_amount(OUT p_amount DECIMAL (10, 2))
-BEGIN
-SELECT SUM(amount)
-INTO p_amount
-FROM contracts;
 END $$
 
 DELIMITER ;
